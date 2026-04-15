@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #1a1a2e;
+    --bubble-color: #4fc3f7;
+    --bubble-glow: rgba(79, 195, 247, 0.4);
+    --text-color: #e0e0e0;
+    --accent-color: #81d4fa;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* 设置按钮 */
+.settings {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.settings-btn {
+    padding: 6px 12px;
+    border: 1px solid #444;
+    background: transparent;
+    color: #888;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: all 0.3s;
+}
+
+.settings-btn:hover {
+    border-color: var(--accent-color, #81d4fa);
+    color: var(--text-color, #e0e0e0);
+}
+
+.settings-btn.active {
+    background: var(--bubble-color, #4fc3f7);
+    border-color: var(--bubble-color, #4fc3f7);
+    color: #1a1a2e;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 8px;
+    letter-spacing: 4px;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 40px;
+}
+
+/* 气泡容器 */
+.bubble-container {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bubble {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, var(--bubble-color), #29b6f6);
+    border-radius: 50%;
+    position: absolute;
+    transition: transform 0.5s ease-out;
+    box-shadow: 0 0 30px var(--bubble-glow);
+    cursor: pointer;
+    z-index: 5;
+}
+
+.bubble-ring {
+    width: 120px;
+    height: 120px;
+    border: 2px solid var(--bubble-color);
+    border-radius: 50%;
+    position: absolute;
+    opacity: 0.3;
+}
+
+.instruction {
+    position: absolute;
+    font-size: 1.1rem;
+    color: #fff;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* 呼吸动画状态 */
+.bubble.inhale {
+    transform: scale(1.8);
+}
+
+.bubble.exhale {
+    transform: scale(1);
+}
+
+.bubble.hold {
+    transform: scale(1.8);
+}
+
+/* 模式选择器 */
+.mode-selector {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    padding: 10px 16px;
+    border: 1px solid #444;
+    background: transparent;
+    color: #888;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+}
+
+.mode-btn:hover {
+    border-color: var(--bubble-color);
+    color: var(--text-color);
+}
+
+.mode-btn.active {
+    background: var(--bubble-color);
+    border-color: var(--bubble-color);
+    color: #1a1a2e;
+    font-weight: 500;
+}
+
+/* 统计信息 */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--accent-color);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* 响应式 */
+@media (max-width: 360px) {
+    .title {
+        font-size: 1.6rem;
+    }
+
+    .mode-btn {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+}

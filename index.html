@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="呼吸Bubble - 跟着动画气泡一起呼吸放松">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>呼吸Bubble</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%234fc3f7'/></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%234fc3f7'/></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- 设置按钮 -->
+        <div class="settings">
+            <button class="settings-btn" id="themeBtn">浅色</button>
+            <button class="settings-btn" id="soundBtn">声音开</button>
+            <button class="settings-btn" id="ambientBtn">白噪音</button>
+        </div>
+
+        <h1 class="title">呼吸Bubble</h1>
+        <p class="subtitle">跟着气泡，深呼吸</p>
+
+        <div class="bubble-container">
+            <div class="bubble" id="bubble"></div>
+            <div class="bubble-ring" id="bubbleRing"></div>
+            <div class="instruction" id="instruction">点击开始</div>
+        </div>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="4-4">4-4 呼吸</button>
+            <button class="mode-btn" data-mode="4-7-8">4-7-8 呼吸</button>
+            <button class="mode-btn" data-mode="box">方形呼吸</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-value" id="cycleCount">0</span>
+                <span class="stat-label">完成次数</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="totalTime">0</span>
+                <span class="stat-label">总时长(秒)</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
