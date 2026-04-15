@@ -20,7 +20,17 @@
         <div class="settings">
             <button class="settings-btn" id="themeBtn">浅色</button>
             <button class="settings-btn" id="soundBtn">声音开</button>
-            <button class="settings-btn" id="ambientBtn">白噪音</button>
+        </div>
+
+        <!-- 背景音选择器 -->
+        <div class="ambient-selector">
+            <span class="ambient-label">背景音</span>
+            <select id="ambientSelect">
+                <option value="ocean">海浪声</option>
+                <option value="rain">下雨声</option>
+                <option value="birds">鸟鸣声</option>
+            </select>
+            <button class="settings-btn" id="ambientBtn">关闭</button>
         </div>
 
         <h1 class="title">呼吸Bubble</h1>
@@ -36,6 +46,17 @@
             <button class="mode-btn active" data-mode="4-4">4-4 呼吸</button>
             <button class="mode-btn" data-mode="4-7-8">4-7-8 呼吸</button>
             <button class="mode-btn" data-mode="box">方形呼吸</button>
+        </div>
+
+        <div class="timer-display" id="timerDisplay">
+            <span id="remainingTime">15:00</span>
+        </div>
+
+        <div class="timer-selector">
+            <button class="timer-btn" data-minutes="5">5分钟</button>
+            <button class="timer-btn" data-minutes="10">10分钟</button>
+            <button class="timer-btn active" data-minutes="15">15分钟</button>
+            <button class="timer-btn" data-minutes="30">30分钟</button>
         </div>
 
         <div class="stats">
